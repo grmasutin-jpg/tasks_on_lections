@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фотографии собак</title>
+</head>
+<body>
+    <h1>Фотографии собак</h1>
+
+    <form method="get">
+        <label for="breeds">Введите породы через запятую:</label>
+
+        <input
+            type="text"
+            id="breeds"
+            name="breeds"
+            placeholder=""
+            required
+        >
+
+        <button type="submit">Найти</button>
+    </form>
+
+    {% for error in errors %}
+        <p>{{ error }}</p>
+    {% endfor %}
+
+    {% for image in images %}
+        <h2>{{ image.breed }}</h2>
+
+        <img
+            src="{{ image.url }}"
+            alt="{{ image.breed }}"
+            width="300"
+        >
+    {% endfor %}
+
+    <h2>Список доступных пород</h2>
+
+    <ol>
+        {% for breed in breeds %}
+            <li>{{ breed }}</li>
+        {% endfor %}
+    </ol>
+</body>
+</html>
